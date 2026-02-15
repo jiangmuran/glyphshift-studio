@@ -498,6 +498,33 @@ const App = () => {
         </section>
       </main>
 
+      <section className="showcase">
+        <div className="info-card">
+          <h3>Mode Guide</h3>
+          <ul>
+            <li>Sensitive: replace only matched words from your list.</li>
+            <li>Full: scan every eligible glyph and swap by similarity.</li>
+            <li>Random: apply a controllable distortion ratio.</li>
+          </ul>
+        </div>
+        <div className="info-card">
+          <h3>GSE Pipeline</h3>
+          <ul>
+            <li>Rasterize glyphs to a normalized canvas.</li>
+            <li>Extract dHash + edge orientation fingerprint.</li>
+            <li>Rank similarity with weighted scoring.</li>
+          </ul>
+        </div>
+        <div className="info-card">
+          <h3>Workflow Notes</h3>
+          <ul>
+            <li>Use higher thresholds for safer substitution.</li>
+            <li>Limit candidate pools for faster runs.</li>
+            <li>All processing stays in the browser.</li>
+          </ul>
+        </div>
+      </section>
+
       <footer className="footer">
         <div>
           GlyphShift Studio runs locally in the browser. No text leaves your machine.

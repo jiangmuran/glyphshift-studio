@@ -347,6 +347,36 @@ button.ghost:hover {
   letter-spacing: 0.18em;
 }
 
+.showcase {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 18px;
+}
+
+.info-card {
+  background: rgba(255, 255, 255, 0.78);
+  border-radius: 20px;
+  padding: 18px;
+  border: 1px solid rgba(0, 0, 0, 0.08);
+  box-shadow: 0 14px 28px rgba(44, 31, 10, 0.12);
+}
+
+.info-card h3 {
+  margin: 0 0 10px;
+  font-size: 1rem;
+  color: var(--ink-800);
+}
+
+.info-card ul {
+  margin: 0;
+  padding-left: 18px;
+  color: var(--ink-600);
+  font-size: 0.92rem;
+  display: flex;
+  flex-direction: column;
+  gap: 8px;
+}
+
 @media (max-width: 1024px) {
   .hero {
     grid-template-columns: 1fr;
@@ -354,6 +384,10 @@ button.ghost:hover {
 
   .main-grid {
     grid-template-columns: 1fr;
+  }
+
+  .showcase {
+    grid-template-columns: repeat(2, minmax(0, 1fr));
   }
 }
 
@@ -372,6 +406,10 @@ button.ghost:hover {
 
   .workspace-actions button {
     flex: 1;
+  }
+
+  .showcase {
+    grid-template-columns: 1fr;
   }
 }
 
