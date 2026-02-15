@@ -166,6 +166,7 @@ const App = () => {
     const candidatePool = allCandidates
       .map((char) => ({ char, fp: getFingerprintCached(char) }))
       .filter((item): item is { char: string; fp: GlyphFingerprint } => Boolean(item.fp))
+    const candidateByGroup = groupCandidates(candidatePool)
 
     const replaceMap = new Map<string, { char: string; score: number }>()
 
@@ -178,8 +179,10 @@ const App = () => {
 
       let bestChar = char
       let bestScore = 0
+      const group = getCharGroup(char)
+      const pool = candidateByGroup.get(group) ?? candidatePool
 
-      for (const candidate of candidatePool) {
+      for (const candidate of pool) {
         if (candidate.char === char) {
           continue
         }
@@ -574,3 +577,36 @@ const App = () => {
 }
 
 export default App
+
+const getCharGroup = (char: string): 'cjk' | 'latin' | 'other' => {
+  const code = char.codePointAt(0)
+  if (!code) {
+    return 'other'
+  }
+  if (
+    (code >= 0x4e00 && code <= 0x9fff) ||
+    (code >= 0x3400 && code <= 0x4dbf) ||
+    (code >= 0x20000 && code <= 0x2a6df) ||
+    (code >= 0x2a700 && code <= 0x2b73f) ||
+    (code >= 0x2b740 && code <= 0x2b81f)
+  ) {
+    return 'cjk'
+  }
+  if ((code >= 0x0041 && code <= 0x005a) || (code >= 0x0061 && code <= 0x007a)) {
+    return 'latin'
+  }
+  return 'other'
+}
+
+const groupCandidates = (
+  candidates: { char: string; fp: GlyphFingerprint }[],
+): Map<'cjk' | 'latin' | 'other', { char: string; fp: GlyphFingerprint }[]> => {
+  const grouped = new Map<'cjk' | 'latin' | 'other', { char: string; fp: GlyphFingerprint }[]>()
+  candidates.forEach((candidate) => {
+    const group = getCharGroup(candidate.char)
+    const existing = grouped.get(group) ?? []
+    existing.push(candidate)
+    grouped.set(group, existing)
+  })
+  return grouped
+}
