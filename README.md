@@ -7,11 +7,13 @@ GlyphShift Studio 是一个网页端字形相似实验室：可加载 TTF 字库
 ## Features / 功能
 
 - Load built-in fonts or upload custom TTF/OTF files.
+- Built-in HarmonyOS Sans and Noto families for quick demos.
 - Three modes: sensitive word replacement, full replacement, random replacement.
 - Local processing only; text stays in the browser.
 - Replacement report with similarity scores and counts.
 
 - 内置字体可直接使用，也可上传自定义 TTF/OTF。
+- 内置 HarmonyOS Sans 与 Noto 字体，开箱即用。
 - 三种模式：敏感词替换、全文替换、随机替换。
 - 纯前端本地处理，文本不离开浏览器。
 - 输出替换报告（相似度评分 + 命中次数）。
@@ -76,8 +78,8 @@ npm run build
 
 ## Notes / 说明
 
-- Built-in fonts are downloaded at runtime from public CDNs.
+- HarmonyOS Sans is bundled locally; other built-ins are downloaded from public CDNs.
 - For large fonts, consider lowering the candidate pool limit to speed up analysis.
 
-- 内置字体通过 CDN 运行时加载。
+- HarmonyOS Sans 本地内置，其它字体通过 CDN 运行时加载。
 - 字库较大时可降低候选池大小以提升速度。
