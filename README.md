@@ -11,12 +11,14 @@ GlyphShift Studio 是一个网页端字形相似实验室：可加载 TTF 字库
 - Three modes: sensitive word replacement, full replacement, random replacement.
 - Local processing only; text stays in the browser.
 - Replacement report with similarity scores and counts.
+- Rare-glyph bias slider to favor uncommon CJK characters.
 
 - 内置字体可直接使用，也可上传自定义 TTF/OTF。
 - 内置 HarmonyOS Sans 与 Noto 字体，开箱即用。
 - 三种模式：敏感词替换、全文替换、随机替换。
 - 纯前端本地处理，文本不离开浏览器。
 - 输出替换报告（相似度评分 + 命中次数）。
+- 生僻字偏好滑块，用于倾向选择不常见字形。
 
 ## Modes / 模式
 

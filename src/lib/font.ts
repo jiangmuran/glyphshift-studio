@@ -42,5 +42,20 @@ const isCandidateCodePoint = (code: number): boolean => {
   if (code >= 0x3400 && code <= 0x4dbf) {
     return true
   }
+  if (code >= 0x20000 && code <= 0x2a6df) {
+    return true
+  }
+  if (code >= 0x2a700 && code <= 0x2b73f) {
+    return true
+  }
+  if (code >= 0x2b740 && code <= 0x2b81f) {
+    return true
+  }
+  if (code >= 0x2b820 && code <= 0x2ceaf) {
+    return true
+  }
+  if (code >= 0x2ceb0 && code <= 0x2ebef) {
+    return true
+  }
   return code >= 0x0021 && code <= 0x007e
 }

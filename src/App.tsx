@@ -59,6 +59,7 @@ const App = () => {
   const [candidateChars, setCandidateChars] = useState<string[]>([])
   const [similarityThreshold, setSimilarityThreshold] = useState(0.78)
   const [randomRate, setRandomRate] = useState(0.12)
+  const [rareBias, setRareBias] = useState(0.18)
 
   const [stats, setStats] = useState({
     replaced: 0,
@@ -179,6 +180,7 @@ const App = () => {
 
       let bestChar = char
       let bestScore = 0
+      let bestBaseScore = 0
       const group = getCharGroup(char)
       const pool = candidateByGroup.get(group) ?? candidatePool
 
@@ -187,17 +189,19 @@ const App = () => {
           continue
         }
 
-        const score = similarityScore(baseFingerprint, candidate.fp)
-        if (score > bestScore) {
-          bestScore = score
+        const baseScore = similarityScore(baseFingerprint, candidate.fp)
+        const weightedScore = Math.min(1, baseScore + rareBias * getRareBonus(candidate.char))
+        if (weightedScore > bestScore) {
+          bestScore = weightedScore
+          bestBaseScore = baseScore
           bestChar = candidate.char
         }
       }
 
-      if (bestScore < similarityThreshold) {
-        replaceMap.set(char, { char, score: bestScore })
+      if (bestBaseScore < similarityThreshold) {
+        replaceMap.set(char, { char, score: bestBaseScore })
       } else {
-        replaceMap.set(char, { char: bestChar, score: bestScore })
+        replaceMap.set(char, { char: bestChar, score: bestBaseScore })
       }
     })
 
@@ -454,6 +458,20 @@ const App = () => {
           </div>
 
           <div className="control-group">
+            <label htmlFor="rare-bias">生僻字偏好</label>
+            <input
+              id="rare-bias"
+              type="range"
+              min={0}
+              max={0.35}
+              step={0.01}
+              value={rareBias}
+              onChange={(event) => setRareBias(Number(event.target.value))}
+            />
+            <div className="helper">当前偏好 {rareBias.toFixed(2)}，越高越倾向选择生僻字。</div>
+          </div>
+
+          <div className="control-group">
             <label htmlFor="candidate-limit">候选池上限</label>
             <input
               id="candidate-limit"
@@ -588,7 +606,9 @@ const getCharGroup = (char: string): 'cjk' | 'latin' | 'other' => {
     (code >= 0x3400 && code <= 0x4dbf) ||
     (code >= 0x20000 && code <= 0x2a6df) ||
     (code >= 0x2a700 && code <= 0x2b73f) ||
-    (code >= 0x2b740 && code <= 0x2b81f)
+    (code >= 0x2b740 && code <= 0x2b81f) ||
+    (code >= 0x2b820 && code <= 0x2ceaf) ||
+    (code >= 0x2ceb0 && code <= 0x2ebef)
   ) {
     return 'cjk'
   }
@@ -609,4 +629,18 @@ const groupCandidates = (
     grouped.set(group, existing)
   })
   return grouped
+}
+
+const getRareBonus = (char: string): number => {
+  const code = char.codePointAt(0)
+  if (!code) {
+    return 0
+  }
+  if (code >= 0x20000) {
+    return 1
+  }
+  if (code >= 0x3400 && code <= 0x4dbf) {
+    return 0.4
+  }
+  return 0
 }
