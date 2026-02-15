@@ -1,73 +1,83 @@
-# React + TypeScript + Vite
+# GlyphShift Studio
 
-This template provides a minimal setup to get React working in Vite with HMR and some ESLint rules.
+GlyphShift Studio is a web-based glyph similarity lab that loads TTF fonts, builds a glyph candidate pool, and replaces characters by visual similarity.
 
-Currently, two official plugins are available:
+GlyphShift Studio 是一个网页端字形相似实验室：可加载 TTF 字库、构建候选字池，并根据字形相似度替换文本内容。
 
-- [@vitejs/plugin-react](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react) uses [Babel](https://babeljs.io/) (or [oxc](https://oxc.rs) when used in [rolldown-vite](https://vite.dev/guide/rolldown)) for Fast Refresh
-- [@vitejs/plugin-react-swc](https://github.com/vitejs/vite-plugin-react/blob/main/packages/plugin-react-swc) uses [SWC](https://swc.rs/) for Fast Refresh
+## Features / 功能
 
-## React Compiler
+- Load built-in fonts or upload custom TTF/OTF files.
+- Three modes: sensitive word replacement, full replacement, random replacement.
+- Local processing only; text stays in the browser.
+- Replacement report with similarity scores and counts.
 
-The React Compiler is not enabled on this template because of its impact on dev & build performances. To add it, see [this documentation](https://react.dev/learn/react-compiler/installation).
+- 内置字体可直接使用，也可上传自定义 TTF/OTF。
+- 三种模式：敏感词替换、全文替换、随机替换。
+- 纯前端本地处理，文本不离开浏览器。
+- 输出替换报告（相似度评分 + 命中次数）。
 
-## Expanding the ESLint configuration
+## Modes / 模式
 
-If you are developing a production application, we recommend updating the configuration to enable type-aware lint rules:
+- Sensitive Replace: only characters in matched words are replaced.
+- Full Replace: all eligible characters are replaced by similar glyphs.
+- Random Replace: replace characters with a controllable ratio.
 
-```js
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
+- 敏感词替换：只处理命中词表的字符。
+- 全文替换：对所有可替换字符执行相似替换。
+- 随机替换：按比例随机替换字符。
 
-      // Remove tseslint.configs.recommended and replace with this
-      tseslint.configs.recommendedTypeChecked,
-      // Alternatively, use this for stricter rules
-      tseslint.configs.strictTypeChecked,
-      // Optionally, add this for stylistic rules
-      tseslint.configs.stylisticTypeChecked,
+## Glyph Similarity Engine (GSE) / 字形相似引擎
 
-      // Other configs...
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+The engine is implemented locally in the browser and focuses on explainable, fast similarity scoring.
+
+- Load and parse TTF with `opentype.js`.
+- Rasterize each glyph to a normalized canvas.
+- Extract a custom fingerprint: dHash + edge orientation histogram.
+- Rank similarity using weighted Hamming + cosine similarity.
+- Optional tuning via similarity threshold and candidate pool size.
+
+引擎完全在浏览器本地运行，强调可解释性与速度：
+
+- 使用 `opentype.js` 解析字体字库。
+- 将字形渲染到标准化画布。
+- 提取自研指纹：dHash + 边缘方向直方图。
+- 加权相似度评分（汉明距离 + 余弦相似度）。
+- 通过阈值与候选池大小调节精度和性能。
+
+## Intended Use / 应用对象
+
+- Typography exploration and glyph similarity studies.
+- Content obfuscation experiments for demo and research.
+- Creative text transformations in design or writing.
+
+- 字体排印与字形相似研究。
+- 内容规避与替换策略的演示/实验。
+- 设计与创作中的文字变形与风格化处理。
+
+## Tech Stack / 技术栈
+
+- React + Vite + TypeScript
+- opentype.js
+- Canvas 2D
+- CSS (custom design system)
+
+## Getting Started / 快速开始
+
+```bash
+npm install
+npm run dev
 ```
 
-You can also install [eslint-plugin-react-x](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-x) and [eslint-plugin-react-dom](https://github.com/Rel1cx/eslint-react/tree/main/packages/plugins/eslint-plugin-react-dom) for React-specific lint rules:
+Build for production / 构建产物：
 
-```js
-// eslint.config.js
-import reactX from 'eslint-plugin-react-x'
-import reactDom from 'eslint-plugin-react-dom'
-
-export default defineConfig([
-  globalIgnores(['dist']),
-  {
-    files: ['**/*.{ts,tsx}'],
-    extends: [
-      // Other configs...
-      // Enable lint rules for React
-      reactX.configs['recommended-typescript'],
-      // Enable lint rules for React DOM
-      reactDom.configs.recommended,
-    ],
-    languageOptions: {
-      parserOptions: {
-        project: ['./tsconfig.node.json', './tsconfig.app.json'],
-        tsconfigRootDir: import.meta.dirname,
-      },
-      // other options...
-    },
-  },
-])
+```bash
+npm run build
 ```
+
+## Notes / 说明
+
+- Built-in fonts are downloaded at runtime from public CDNs.
+- For large fonts, consider lowering the candidate pool limit to speed up analysis.
+
+- 内置字体通过 CDN 运行时加载。
+- 字库较大时可降低候选池大小以提升速度。
