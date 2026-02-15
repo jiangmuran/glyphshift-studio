@@ -37,7 +37,7 @@ const BUILTIN_FONTS: FontOption[] = [
   },
 ]
 
-const DEFAULT_TEXT = 'Paste Chinese content here to test glyph similarity replacement.'
+const DEFAULT_TEXT = '在这里粘贴中文内容，体验字形相似替换。'
 
 const App = () => {
   const [mode, setMode] = useState<Mode>('sensitive')
@@ -293,44 +293,44 @@ const App = () => {
     <div className="page">
       <header className="hero">
         <div className="hero-text">
-          <p className="eyebrow">GlyphShift Studio</p>
-          <h1>GlyphShift Studio</h1>
+          <p className="eyebrow">字形实验室</p>
+          <h1>GlyphShift Studio 字形实验室</h1>
           <p className="lead">
-            A glyph similarity lab for controlled character substitution. Load a TTF, choose a mode, and
-            let the GSE engine find look-alike glyphs that preserve rhythm and spacing.
+            专注字形相似替换的本地实验室：加载 TTF 字库、选择替换模式，让 GSE 引擎找到视觉上接近的字形，
+            在不打乱节奏的前提下完成替换。
           </p>
           <div className="pill-row">
-            <span className="pill">GSE Glyph Engine</span>
-            <span className="pill">Local Processing</span>
-            <span className="pill">CJK Ready</span>
+            <span className="pill">GSE 字形引擎</span>
+            <span className="pill">本地处理</span>
+            <span className="pill">中文优先</span>
           </div>
         </div>
         <div className="hero-panel">
           <div className="hero-panel-inner">
-            <h2>Session Overview</h2>
+            <h2>会话概览</h2>
             <div className="stat-grid">
               <div>
-                <p className="stat-label">Replaced</p>
+                <p className="stat-label">替换数量</p>
                 <p className="stat-value">{stats.replaced}</p>
               </div>
               <div>
-                <p className="stat-label">Unique Mappings</p>
+                <p className="stat-label">映射组合</p>
                 <p className="stat-value">{stats.unique}</p>
               </div>
               <div>
-                <p className="stat-label">Candidates</p>
+                <p className="stat-label">候选字数</p>
                 <p className="stat-value">{stats.candidates}</p>
               </div>
               <div>
-                <p className="stat-label">Targets</p>
+                <p className="stat-label">目标字数</p>
                 <p className="stat-value">{stats.targets}</p>
               </div>
               <div>
-                <p className="stat-label">Runtime</p>
+                <p className="stat-label">运行耗时</p>
                 <p className="stat-value">{stats.duration ? `${stats.duration.toFixed(0)}ms` : '--'}</p>
               </div>
               <div>
-                <p className="stat-label">Font</p>
+                <p className="stat-label">字体</p>
                 <p className="stat-value">{activeFontLabel}</p>
               </div>
             </div>
@@ -341,12 +341,12 @@ const App = () => {
       <main className="main-grid">
         <section className="panel controls">
           <div className="panel-header">
-            <h2>Control Deck</h2>
-            <p>Configure the font source, matching engine, and substitution mode.</p>
+            <h2>控制面板</h2>
+            <p>设置字体来源、匹配引擎与替换模式。</p>
           </div>
 
           <div className="control-group">
-            <label htmlFor="font-select">Font Source</label>
+            <label htmlFor="font-select">字体来源</label>
             <select
               id="font-select"
               value={fontChoice}
@@ -357,7 +357,7 @@ const App = () => {
                   {font.label}
                 </option>
               ))}
-              <option value="upload">Upload TTF</option>
+              <option value="upload">上传 TTF</option>
             </select>
             {fontChoice === 'upload' && (
               <input
@@ -367,13 +367,13 @@ const App = () => {
               />
             )}
             <div className="helper">
-              Status: {fontStatus}
+              状态: {fontStatus}
               {fontError ? ` - ${fontError}` : ''}
             </div>
           </div>
 
           <div className="control-group">
-            <label>Font Preview</label>
+            <label>字体预览</label>
             <div
               className="font-preview"
               style={{ fontFamily: fontFamily ? `"${fontFamily}", serif` : undefined }}
@@ -383,49 +383,49 @@ const App = () => {
           </div>
 
           <div className="control-group">
-            <label>Mode</label>
+            <label>模式</label>
             <div className="mode-toggle">
               <button
                 type="button"
                 className={mode === 'sensitive' ? 'active' : ''}
                 onClick={() => setMode('sensitive')}
               >
-                Sensitive Replace
+                敏感词替换
               </button>
               <button
                 type="button"
                 className={mode === 'full' ? 'active' : ''}
                 onClick={() => setMode('full')}
               >
-                Full Replace
+                全文替换
               </button>
               <button
                 type="button"
                 className={mode === 'random' ? 'active' : ''}
                 onClick={() => setMode('random')}
               >
-                Random Replace
+                随机替换
               </button>
             </div>
           </div>
 
           {hasSensitiveMode && (
             <div className="control-group">
-              <label htmlFor="word-list">Sensitive Word List</label>
+              <label htmlFor="word-list">敏感词列表</label>
               <textarea
                 id="word-list"
                 value={wordList}
                 onChange={(event) => setWordList(event.target.value)}
-                placeholder="One word per line"
+                placeholder="每行一个词"
                 rows={5}
               />
-              <div className="helper">Supports line breaks and commas.</div>
+              <div className="helper">支持换行与逗号分隔。</div>
             </div>
           )}
 
           {mode === 'random' && (
             <div className="control-group">
-              <label htmlFor="random-rate">Random Replacement Rate</label>
+              <label htmlFor="random-rate">随机替换比例</label>
               <input
                 id="random-rate"
                 type="range"
@@ -435,12 +435,12 @@ const App = () => {
                 value={randomRate}
                 onChange={(event) => setRandomRate(Number(event.target.value))}
               />
-              <div className="helper">{Math.round(randomRate * 100)}% of eligible glyphs.</div>
+              <div className="helper">替换约 {Math.round(randomRate * 100)}% 的可替换字符。</div>
             </div>
           )}
 
           <div className="control-group">
-            <label htmlFor="threshold">Similarity Threshold</label>
+            <label htmlFor="threshold">相似度阈值</label>
             <input
               id="threshold"
               type="range"
@@ -450,11 +450,11 @@ const App = () => {
               value={similarityThreshold}
               onChange={(event) => setSimilarityThreshold(Number(event.target.value))}
             />
-            <div className="helper">Score ≥ {similarityThreshold.toFixed(2)} keeps replacements.</div>
+            <div className="helper">分数 ≥ {similarityThreshold.toFixed(2)} 才会替换。</div>
           </div>
 
           <div className="control-group">
-            <label htmlFor="candidate-limit">Candidate Pool Limit</label>
+            <label htmlFor="candidate-limit">候选池上限</label>
             <input
               id="candidate-limit"
               type="range"
@@ -464,50 +464,50 @@ const App = () => {
               value={candidateLimit}
               onChange={(event) => setCandidateLimit(Number(event.target.value))}
             />
-            <div className="helper">{candidateChars.length} glyphs indexed from the font.</div>
+            <div className="helper">当前索引 {candidateChars.length} 个字形。</div>
           </div>
 
           <button type="button" className="primary" onClick={handleReplace} disabled={!canAnalyze}>
-            {isProcessing ? 'Analyzing...' : 'Analyze & Replace'}
+            {isProcessing ? '分析中...' : '开始替换'}
           </button>
         </section>
 
         <section className="panel workspace">
           <div className="panel-header row">
             <div>
-              <h2>Workspace</h2>
-              <p>Review the original text, apply replacements, and export the results.</p>
+              <h2>工作区</h2>
+              <p>查看原文、输出结果，并导出替换报告。</p>
             </div>
             <div className="workspace-actions">
               <button type="button" className="ghost" onClick={() => setOutputText('')}>
-                Clear Output
+                清空结果
               </button>
               <button type="button" className="ghost" onClick={handleCopy}>
-                Copy Output
+                复制结果
               </button>
               <button type="button" className="ghost" onClick={handleExportReport}>
-                Export Report
+                导出报告
               </button>
             </div>
           </div>
 
           <div className="text-grid">
             <div className="text-card">
-              <h3>Input</h3>
+              <h3>输入</h3>
               <textarea
                 value={inputText}
                 onChange={(event) => setInputText(event.target.value)}
-                placeholder="Paste or type content to analyze"
+                placeholder="输入或粘贴内容进行分析"
                 rows={12}
                 style={{ fontFamily: fontFamily ? `"${fontFamily}", serif` : undefined }}
               />
             </div>
             <div className="text-card">
-              <h3>Output</h3>
+              <h3>输出</h3>
               <textarea
                 value={outputText}
                 readOnly
-                placeholder="Replacement results appear here"
+                placeholder="替换结果会显示在这里"
                 rows={12}
                 style={{ fontFamily: fontFamily ? `"${fontFamily}", serif` : undefined }}
               />
@@ -516,15 +516,15 @@ const App = () => {
 
           <div className="report">
             <div className="report-header">
-              <h3>Replacement Report</h3>
-              <span>{reportRows.length ? `${reportRows.length} mappings` : 'No replacements yet'}</span>
+              <h3>替换报告</h3>
+              <span>{reportRows.length ? `${reportRows.length} 条映射` : '暂无替换'}</span>
             </div>
             <div className="report-table">
               <div className="report-row report-head">
-                <span>Original</span>
-                <span>Replacement</span>
-                <span>Similarity</span>
-                <span>Count</span>
+                <span>原字</span>
+                <span>替换字</span>
+                <span>相似度</span>
+                <span>次数</span>
               </div>
               {reportRows.map((row) => (
                 <div className="report-row" key={`${row.original}-${row.replacement}`}>
@@ -541,36 +541,36 @@ const App = () => {
 
       <section className="showcase">
         <div className="info-card">
-          <h3>Mode Guide</h3>
+          <h3>模式说明</h3>
           <ul>
-            <li>Sensitive: replace only matched words from your list.</li>
-            <li>Full: scan every eligible glyph and swap by similarity.</li>
-            <li>Random: apply a controllable distortion ratio.</li>
+            <li>敏感词：只替换命中词表的字符。</li>
+            <li>全文：扫描所有可替换字符并匹配相似字。</li>
+            <li>随机：按比例随机替换，适合展示效果。</li>
           </ul>
         </div>
         <div className="info-card">
-          <h3>GSE Pipeline</h3>
+          <h3>GSE 流程</h3>
           <ul>
-            <li>Rasterize glyphs to a normalized canvas.</li>
-            <li>Extract dHash + edge orientation fingerprint.</li>
-            <li>Rank similarity with weighted scoring.</li>
+            <li>将字形渲染到标准化画布。</li>
+            <li>提取 dHash 与边缘方向指纹。</li>
+            <li>加权评分排序最相似字形。</li>
           </ul>
         </div>
         <div className="info-card">
-          <h3>Workflow Notes</h3>
+          <h3>使用建议</h3>
           <ul>
-            <li>Use higher thresholds for safer substitution.</li>
-            <li>Limit candidate pools for faster runs.</li>
-            <li>All processing stays in the browser.</li>
+            <li>阈值越高，替换越谨慎。</li>
+            <li>候选池越小，速度越快。</li>
+            <li>所有处理仅在本地完成。</li>
           </ul>
         </div>
       </section>
 
       <footer className="footer">
         <div>
-          GlyphShift Studio runs locally in the browser. No text leaves your machine.
+          GlyphShift Studio 在浏览器本地运行，文本不会离开你的设备。
         </div>
-        <div className="footer-meta">GSE v1.0 · Font source: {activeFontLabel}</div>
+        <div className="footer-meta">GSE v1.0 · 字体来源: {activeFontLabel}</div>
       </footer>
     </div>
   )
