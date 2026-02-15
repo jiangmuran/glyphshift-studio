@@ -56,6 +56,7 @@ const App = () => {
   const [parsedFont, setParsedFont] = useState<Font | null>(null)
 
   const [candidateLimit, setCandidateLimit] = useState(1200)
+  const [useFullCandidates, setUseFullCandidates] = useState(true)
   const [candidateChars, setCandidateChars] = useState<string[]>([])
   const [similarityThreshold, setSimilarityThreshold] = useState(0.78)
   const [randomRate, setRandomRate] = useState(0.12)
@@ -86,9 +87,10 @@ const App = () => {
     if (!parsedFont) {
       return
     }
-    const candidates = extractCandidateChars(parsedFont, candidateLimit)
+    const limit = useFullCandidates ? parsedFont.glyphs.length : candidateLimit
+    const candidates = extractCandidateChars(parsedFont, limit)
     setCandidateChars(candidates)
-  }, [parsedFont, candidateLimit])
+  }, [parsedFont, candidateLimit, useFullCandidates])
 
   useEffect(() => {
     const loadFont = async () => {
@@ -477,12 +479,21 @@ const App = () => {
               id="candidate-limit"
               type="range"
               min={300}
-              max={2000}
+              max={6000}
               step={50}
               value={candidateLimit}
               onChange={(event) => setCandidateLimit(Number(event.target.value))}
+              disabled={useFullCandidates}
             />
             <div className="helper">当前索引 {candidateChars.length} 个字形。</div>
+            <label className="inline-check">
+              <input
+                type="checkbox"
+                checked={useFullCandidates}
+                onChange={(event) => setUseFullCandidates(event.target.checked)}
+              />
+              使用完整字库作为候选池
+            </label>
           </div>
 
           <button type="button" className="primary" onClick={handleReplace} disabled={!canAnalyze}>
