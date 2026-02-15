@@ -21,6 +21,11 @@ type ReportRow = {
 
 const BUILTIN_FONTS: FontOption[] = [
   {
+    id: 'harmonyos-sans-medium',
+    label: 'HarmonyOS Sans (Medium)',
+    url: '/fonts/HarmonyOS_Sans_Medium.ttf',
+  },
+  {
     id: 'noto-sans-sc',
     label: 'Noto Sans SC (Regular)',
     url: 'https://cdn.jsdelivr.net/gh/google/fonts@main/ofl/notosanssc/NotoSansSC-Regular.ttf',
@@ -257,6 +262,26 @@ const App = () => {
     }
   }
 
+  const handleExportReport = () => {
+    if (reportRows.length === 0) {
+      return
+    }
+    const payload = {
+      generatedAt: new Date().toISOString(),
+      font: activeFontLabel,
+      mode,
+      stats,
+      report: reportRows,
+    }
+    const blob = new Blob([JSON.stringify(payload, null, 2)], { type: 'application/json' })
+    const url = URL.createObjectURL(blob)
+    const anchor = document.createElement('a')
+    anchor.href = url
+    anchor.download = 'glyphshift-report.json'
+    anchor.click()
+    URL.revokeObjectURL(url)
+  }
+
   const hasSensitiveMode = mode === 'sensitive'
   const activeFontLabel = fontLabel || (fontChoice === 'upload' ? 'Custom Upload' : 'Built-in')
   const canAnalyze = fontStatus === 'ready' && !isProcessing
@@ -341,6 +366,16 @@ const App = () => {
             <div className="helper">
               Status: {fontStatus}
               {fontError ? ` - ${fontError}` : ''}
+            </div>
+          </div>
+
+          <div className="control-group">
+            <label>Font Preview</label>
+            <div
+              className="font-preview"
+              style={{ fontFamily: fontFamily ? `"${fontFamily}", serif` : undefined }}
+            >
+              字形实验室 · HarmonyOS Sans 123 ABC
             </div>
           </div>
 
@@ -446,6 +481,9 @@ const App = () => {
               </button>
               <button type="button" className="ghost" onClick={handleCopy}>
                 Copy Output
+              </button>
+              <button type="button" className="ghost" onClick={handleExportReport}>
+                Export Report
               </button>
             </div>
           </div>

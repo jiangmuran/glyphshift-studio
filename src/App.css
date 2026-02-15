@@ -154,6 +154,15 @@
   font-weight: 600;
 }
 
+.font-preview {
+  border-radius: 14px;
+  padding: 12px 14px;
+  background: rgba(244, 236, 220, 0.65);
+  border: 1px dashed rgba(112, 82, 38, 0.3);
+  color: var(--ink-800);
+  font-size: 1rem;
+}
+
 .control-group input[type='file'] {
   padding: 10px 0;
 }
@@ -249,6 +258,7 @@ button.primary:hover:not(:disabled) {
 .workspace-actions {
   display: flex;
   gap: 10px;
+  flex-wrap: wrap;
 }
 
 button.ghost {
